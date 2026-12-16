@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131a">
+    <title>Password Security Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="intro">
+        <div class="brand-mark" aria-hidden="true">⌁</div>
+        <p class="eyebrow">PRIVATE BY DESIGN</p>
+        <h1>Password <span>checkup</span></h1>
+        <p class="intro-copy">Check your password's strength without saving or sharing it.</p>
+      </header>
+
+      <form class="checker-card" id="password-form" aria-labelledby="password-label">
+        <label id="password-label" for="password">Your password</label>
+        <div class="password-field">
+          <input id="password" type="password" autocomplete="new-password" spellcheck="false"
+            placeholder="Type a password to check" aria-describedby="privacy-note">
+          <button class="icon-button" id="toggle-visibility" type="button" aria-label="Show password"
+            aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <p class="privacy-note" id="privacy-note">
+          <span aria-hidden="true">●</span> Your password stays in this browser.
+        </p>
+
+        <div class="strength-row">
+          <span>Strength</span>
+          <strong id="strength-label" class="strength-label">—</strong>
+        </div>
+        <div class="strength-track" role="meter" aria-label="Password strength" aria-valuemin="0"
+          aria-valuemax="4" aria-valuenow="0" id="strength-meter">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="crack-estimate" id="crack-estimate" aria-live="polite">
+          Estimated crack time: <strong>—</strong>
+        </p>
+        <p class="fine-print">Estimate assumes an offline attack at 10 billion guesses per second.</p>
+
+        <div class="warnings" id="warnings" aria-live="polite" hidden></div>
+
+        <div class="leak-check">
+          <div>
+            <h2>Known data breaches</h2>
+            <p id="leak-status">Check whether this password has appeared in known breaches.</p>
+          </div>
+          <button class="secondary-button" id="check-leaks" type="button" disabled>Check safely</button>
+        </div>
+        <p class="fine-print">Only the first 5 characters of a locally generated SHA-1 hash are sent for this check.</p>
+
+        <div class="actions">
+          <button class="primary-button" id="generate-password" type="button">
+            <span aria-hidden="true">✦</span> Generate strong password
+          </button>
+          <button class="copy-button" id="copy-password" type="button" disabled>Copy</button>
+        </div>
+        <p class="action-status" id="action-status" aria-live="polite"></p>
+      </form>
+
+      <footer>
+        <span aria-hidden="true">◆</span> No accounts. No tracking. Nothing saved.
+      </footer>
+    </main>
+  </body>
+</html>
